@@ -26,3 +26,20 @@ python code/02_imbalance.py data/data_set_total_02.csv
 - 표준화 없는 로지스틱 회귀는 수렴 경고가 뜨며, 라이브러리 판에 따라 발표 값과 한두 명 차이가 납니다.
 - 다른 연도·코호트로 넓힐 때는 `variable_map.csv`대로 원 자료에서 변수를 골라 이름을 바꿉니다.
 - `00_make_demo_data.py`는 실제 결과를 미리 보여 주지 않고 코드만 연습시킬 때 쓰는 가짜 데이터입니다.
+
+## 분석 방법론 (methodology.html) 재현 코드
+
+| 파일 | 하는 일 |
+| --- | --- |
+| `03_regression_all_years.py` | 산재보험패널 연도별 파일 `panel_term_{YY}_with_eco` (YY = 13·15·17·19·21·23)에서 타깃 hc001·hc002·he008을 회귀 모델 6개로 예측하고, 6개 연도를 입력 없이 한 번에 비교한다. 결과 CSV 6개와 그림 10장을 저장한다. |
+| `04_make_panel_demo.py` | 같은 이름 규칙의 가상 패널 6개를 만든다 (동작 확인용, 설명용 값). |
+
+```bash
+python code/03_regression_all_years.py --data-dir data/panel --out out/regression
+python code/03_regression_all_years.py --data-dir data/panel --out out/regression_strict --strict-year --exclude-other-targets
+# 실제 파일이 없을 때
+python code/04_make_panel_demo.py data/panel_demo
+python code/03_regression_all_years.py --data-dir data/panel_demo --out out/demo
+```
+
+연도별 패널 파일은 저장소에 들어 있지 않습니다. 원 자료는 근로복지공단 산재보험패널조사(https://www.pswci.or.kr)에서 받습니다. 추가 의존성: matplotlib, seaborn.
