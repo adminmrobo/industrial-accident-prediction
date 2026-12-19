@@ -174,12 +174,51 @@ def plot_summary(full, best, out):
     sns.heatmap(full.pivot_table(values="Adjusted R²", index="Model", columns="Target", aggfunc="mean"),
                 annot=True, fmt=".3f", cmap="viridis", ax=axes[1, 0])
     axes[1, 0].set_title("Model vs Target Performance (Avg Adjusted R²)")
+    sns.heatmap(full.pivot_table(values="Adjusted R²", index="Year", columns="Target", aggfunc="mean"),
+                annot=True, fmt=".3f", cmap="viridis", ax=axes[1, 1])
+    axes[1, 1].set_title("Year vs Target Performance (Avg Adjusted R²)")
+    save(fig, os.path.join(out, "comprehensive_analysis_summary.png"))
+
+
+def plot_target_year(res, base, yy, out):
+    """원 코드: 타깃 하나 · 연도 하나의 모델 비교 그림"""
+    fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+    for ax, m in zip(axes.ravel(), METRICS):
+        sns.barplot(x="Model", y=m, data=res, ax=ax)
+        ax.set_title(f"{m} Comparison for {base} (20{yy})")
+        ax.tick_params(axis="x", rotation=35)
+    fig.suptitle(f"Generated on: {datetime.now():%Y-%m-%d %H:%M:%S}", fontsize=9, y=0.005)
+    save(fig, os.path.join(out, f"model_performance_{base}_20{yy}.png"))
+
+
+def plot_model_trends(full, out):
+    """원 코드: 모델 하나의 타깃별 연도 추이"""
+    for name in full["Model"].unique():
+        d = full[full["Model"] == name]
+        fig, axes = plt.subplots(2, 2, figsize=(15, 10))
+        for ax, m in zip(axes.ravel(), METRICS):
+            for t in d["Target"].unique():
+                s = d[d["Target"] == t].sort_values("Year")
+                ax.plot(s["Year"], s[m], marker="o", label=t)
+            ax.set_title(f"{m} Over Time for {name}")
+            ax.set_xlabel("Year"); ax.set_ylabel(m); ax.grid(True, ls="--", alpha=.6)
+        axes[0, 0].legend(fontsize=8)
+        fig.suptitle(f"Performance Trend for Model: {name}", fontsize=13)
+        save(fig, os.path.join(out, f"trend_analysis_{name.replace(' ', '_')}.png"))
+
+
+def plot_best_heatmap(best, out):
+    """원 코드: 연도 · 타깃별 최고 모델과 그 Adjusted R²"""
     piv = best.pivot(index="Year", columns="Target", values="Adjusted R²")
     lab = best.pivot(index="Year", columns="Target", values="Model").reindex_like(piv)
-    sns.heatmap(piv, annot=lab.values + "\n" + piv.round(3).astype(str).values, fmt="", cmap="viridis",
-                ax=axes[1, 1], annot_kws={"fontsize": 8})
-    axes[1, 1].set_title("Best Model (Adjusted R²) by Year and Target")
-    save(fig, os.path.join(out, "comprehensive_analysis_summary.png"))
+    codes = {m: i for i, m in enumerate(sorted(best["Model"].unique()))}
+    fig, axes = plt.subplots(1, 2, figsize=(14, 7))
+    sns.heatmap(lab.replace(codes).astype(float), annot=lab.values, fmt="", cmap="tab10", cbar=False,
+                ax=axes[0], annot_kws={"fontsize": 8})
+    axes[0].set_title("Best Models by Year and Target")
+    sns.heatmap(piv, annot=True, fmt=".3f", cmap="viridis", ax=axes[1])
+    axes[1].set_title("Adjusted R² Values by Year and Target")
+    save(fig, os.path.join(out, "Year-Target_Best_Models.png"))
 
 
 def load_frames(data_dir):
@@ -217,6 +256,7 @@ def run_all(frames, args):
                 continue
             logs.append(log)
             year_res.append(r)
+            plot_target_year(r, base, yy, args.out)
             top = r.sort_values("Adjusted R²", ascending=False).iloc[0]
             print(f"  {base}({target}) 표본 {log['rows_after_dropna']:,}행·변수 {log['features_numeric']}개"
                   f" → 최고 {top.Model} (Adj R² {top['Adjusted R²']:.4f})")
@@ -236,6 +276,18 @@ def run_all(frames, args):
     cons["CV"] = np.where(cons["mean"] > 0, cons["std"] / cons["mean"], np.inf)
     cons["consistent(CV<0.2, n>=3)"] = (cons["CV"] < 0.2) & (cons["n"] >= 3)
 
+    # 첫해 → 마지막 해 Adjusted R² 변화 (원 코드의 '시간에 따른 성능 추이')
+    tr = []
+    for (t, name), g in full.groupby(["Target", "Model"]):
+        g = g.sort_values("Year")
+        if len(g) >= 2:
+            a, b = g["Adjusted R²"].iloc[0], g["Adjusted R²"].iloc[-1]
+            tr.append(dict(Target=t, Model=name, first_year=g["Year"].iloc[0], last_year=g["Year"].iloc[-1],
+                           first_adj_r2=a, last_adj_r2=b, change=b - a,
+                           change_pct=(b - a) / a * 100 if a != 0 else np.inf))
+    trend = pd.DataFrame(tr)
+    trend.to_csv(os.path.join(args.out, "trend_change.csv"), index=False, encoding="utf-8-sig")
+
     full.to_csv(os.path.join(args.out, "all_years_model_performance.csv"), index=False, encoding="utf-8-sig")
     best.to_csv(os.path.join(args.out, "best_model_by_year_target.csv"), index=False, encoding="utf-8-sig")
     cons.to_csv(os.path.join(args.out, "model_consistency.csv"), index=False, encoding="utf-8-sig")
@@ -243,14 +295,23 @@ def run_all(frames, args):
     pd.DataFrame(coef_rows).to_csv(os.path.join(args.out, "linear_coefficients.csv"), index=False, encoding="utf-8-sig")
     pd.DataFrame(imp_rows).to_csv(os.path.join(args.out, "tree_importances.csv"), index=False, encoding="utf-8-sig")
     plot_trends(full, args.out)
+    plot_model_trends(full, args.out)
+    plot_best_heatmap(best, args.out)
     plot_summary(full, best, args.out)
 
     print("\n" + "=" * 60 + "\n연도·타깃별 최고 모델")
     print(best[["Year", "Target", "Model", "Adjusted R²", "RMSE"]].to_string(index=False))
-    print("\n가장 일관된 모델 (CV < 0.2 가운데 평균 Adjusted R² 최고)")
-    for t, g in cons[cons["consistent(CV<0.2, n>=3)"]].groupby("Target"):
-        r = g.sort_values("mean", ascending=False).iloc[0]
-        print(f"  {t}: {r.Model} (평균 {r['mean']:.4f}, CV {r.CV:.2f})")
+    print("\n최종 권장사항")
+    for t in BASE_TARGETS:
+        rb = best[(best["Target"] == t)].sort_values("Year")
+        if rb.empty:
+            continue
+        r = rb.iloc[-1]
+        print(f"  {t} → 추천: {r.Model} ({r.Year} 데이터 기준, Adjusted R²: {r['Adjusted R²']:.4f})")
+        g = cons[(cons["Target"] == t) & cons["consistent(CV<0.2, n>=3)"]]
+        if not g.empty:
+            c = g.sort_values("mean", ascending=False).iloc[0]
+            print(f"     Most consistent model: {c.Model} (Avg Adjusted R²: {c['mean']:.4f}, CV: {c.CV:.2f})")
     print(f"\n결과 폴더: {os.path.abspath(args.out)}")
     return full
 

@@ -280,7 +280,7 @@ ol.refs li{margin:.35em 0}
 <tr><td>3 전처리</td><td>그 해 변수 고르기 → 결측 행 제거 → 숫자형만 → 학습 80% · 시험 20% → 표준화</td><td><code>preprocess</code></td></tr>
 <tr><td>4 학습·평가</td><td>모델 여섯 개를 학습하고 시험 자료로 MSE · RMSE · MAE · Adjusted R²를 잰다</td><td><code>evaluate</code></td></tr>
 <tr><td>5 연도 묶기</td><td>여섯 해 결과를 한 표로 모아 연도·타깃별 최고 모델과 변동계수(CV)를 구한다</td><td><code>run_all</code></td></tr>
-<tr><td>6 기록</td><td>CSV 여섯 개와 그림(연도별 6 · 추이 3 · 종합 1)을 저장한다</td><td><code>plot_*</code></td></tr></table></div>
+<tr><td>6 기록</td><td>CSV 7개와 그림 35장(타깃·연도별 18 · 연도 종합 6 · 타깃 추이 3 · 모델 추이 6 · 최고 모델 열지도 1 · 종합 요약 1)을 저장하고 최종 권장사항을 출력한다</td><td><code>plot_*</code></td></tr></table></div>
 <div class="note">재현의 열쇠는 세 가지입니다. ① 같은 데이터 파일, ② 같은 나누기 씨앗(random_state=42), ③ 같은 라이브러리 판. 세 가지가 같으면 선형 계열은 소수점 끝까지, 나무 계열도 같은 판에서는 같은 값이 나옵니다.<sup><a href="#n3">주3</a></sup></div>
 </div></section>
 
@@ -368,19 +368,22 @@ ol.refs li{margin:.35em 0}
 </div></section>
 
 <section class="level" id="m8"><div class="wrap"><h2>8. 연구모델 분석 결과 — 시각화와 추정식</h2>
-<p>실행하면 다음이 저장됩니다. 실제 패널의 숫자는 이 파일들로 채웁니다.</p>
+<p>실행하면 원 분석 코드와 같은 출력이 저장됩니다. 실제 패널의 숫자는 이 파일들로 채웁니다.</p>
 <div class="tw"><table class="tb"><tr><th>파일</th><th>내용</th></tr>
 <tr><td><code>all_years_model_performance.csv</code></td><td>108행: 연도 × 타깃 × 모델의 MSE · RMSE · MAE · R² · Adjusted R²</td></tr>
 <tr><td><code>best_model_by_year_target.csv</code></td><td>연도·타깃별 Adjusted R² 최고 모델</td></tr>
 <tr><td><code>model_consistency.csv</code></td><td>타깃·모델별 여섯 해 평균, 표준편차, CV, 일관됨 여부</td></tr>
+<tr><td><code>trend_change.csv</code></td><td>첫해 → 마지막 해 Adjusted R² 변화량과 변화율(%) (원 코드의 "시간에 따른 성능 추이")</td></tr>
 <tr><td><code>linear_coefficients.csv</code> · <code>tree_importances.csv</code></td><td>추정식 계수 · 나무 중요도</td></tr>
 <tr><td><code>preprocessing_log.csv</code></td><td>6장 표의 단계별 개수</td></tr>
-<tr><td>그림 10장</td><td>연도별 비교 6 · 타깃별 추이 3 · 종합 요약 1 (제목·축·범례는 영어)</td></tr></table></div>
+<tr><td>그림 35장</td><td><code>model_performance_{타깃}_{연도}</code> 18 · <code>combined_model_performance_{연도}</code> 6 · <code>trend_analysis_{타깃}</code> 3 · <code>trend_analysis_{모델}</code> 6 · <code>Year-Target_Best_Models</code> 1 · <code>comprehensive_analysis_summary</code> 1 (제목·축·범례는 영어)</td></tr>
+<tr><td>화면 출력</td><td>연도·타깃별 최고 모델 표와 최종 권장사항(타깃별 최근 연도 추천 모델 · 가장 일관된 모델)</td></tr></table></div>
 <h3>8-1 실측 결과 <span class="stamp">실측 후 기입</span></h3>
 <div class="tw"><table class="tb"><tr><th>타깃</th><th>최근 연도 최고 모델 (Adj R²)</th><th>가장 일관된 모델 (평균 · CV)</th></tr>
 <tr><td>hc001</td><td>—</td><td>—</td></tr><tr><td>hc002</td><td>—</td><td>—</td></tr><tr><td>he008</td><td>—</td><td>—</td></tr></table></div>
 <h3>8-2 출력 모양 예 <span class="stamp">설명용</span></h3>
 <figure style="margin:14px 0"><img src="img/method_demo_summary.webp" alt="가상 데이터로 돌린 종합 요약 그림: 모델·타깃별 평균 Adjusted R² 막대, 연도·타깃별 막대, 모델 대 타깃 열지도, 연도·타깃별 최고 모델 열지도" style="width:100%;height:auto;border:1px solid var(--rule);border-radius:12px;background:#fff" loading="lazy"><figcaption class="small muted">가상 패널로 돌린 <code>comprehensive_analysis_summary.png</code>. 실제 연구 결과가 아니라 출력 모양을 보여 주는 예입니다.</figcaption></figure>
+<figure style="margin:14px 0"><img src="img/method_demo_best_models.webp" alt="가상 데이터로 돌린 연도·타깃별 최고 모델 열지도와 그 Adjusted R² 열지도" style="width:100%;height:auto;border:1px solid var(--rule);border-radius:12px;background:#fff" loading="lazy"><figcaption class="small muted">가상 패널의 <code>Year-Target_Best_Models.png</code> — 왼쪽은 해마다 1등 모델, 오른쪽은 그 점수입니다.</figcaption></figure>
 <figure style="margin:14px 0"><img src="img/method_demo_trend_hc001.webp" alt="가상 데이터로 돌린 hc001 타깃의 연도별 지표 추이 선 그림" style="width:100%;height:auto;border:1px solid var(--rule);border-radius:12px;background:#fff" loading="lazy"><figcaption class="small muted">가상 패널의 <code>trend_analysis_hc001.png</code> — 모델 여섯 개의 네 지표를 연도 순으로 잇습니다.</figcaption></figure>
 <p>같은 가상 패널의 2019년 hc001 선형 회귀 추정식(표준화 계수, 큰 것부터)은 다음과 같았습니다.</p>
 <div class="eq">ŷ = 0.019 + <b>0.953</b>·z(h19a001) + <b>0.674</b>·z(h19a002) − <b>0.424</b>·z(h19a003) + <em>0.389</em>·z(h19c002) + … <span class="stamp">설명용</span></div>
@@ -439,7 +442,7 @@ python code/03_regression_all_years.py --data-dir data/panel_demo --out out/demo
 <p class="small muted">주피터에서 데이터프레임을 이미 메모리에 올려 두었다면 이렇게 부릅니다: <code>import importlib, sys; sys.path.insert(0, "code"); m = importlib.import_module("03_regression_all_years"); m.run_all(globals(), m.parse([]))</code></p>
 </div></section>
 
-<footer><div class="wrap"><div class="pager"><a class="next" href="index.html"><small>← 목차로</small>산업재해 패널 데이터를 활용한 머신러닝 모델</a></div><h3>출처</h3><div class="tw"><table class="tb"><tr><th>내용</th><th>출처</th></tr><tr><td>분석 절차 · 모델 설정</td><td>연도별 회귀 분석 원 코드 (안상선, 2025) → code/03_regression_all_years.py로 통합</td></tr><tr><td>가상 데이터 표 · 그림 · 추정식</td><td>code/04_make_panel_demo.py로 만든 가상 패널을 03번 코드로 실행 (설명용)</td></tr><tr><td>원 자료</td><td>근로복지공단 산재보험패널조사 (pswci.or.kr)</td></tr></table></div><p>표시 원칙: 코드에 적힌 규칙은 <span class="stamp real">코드 기준</span>, 가상 자료로 만든 값은 <span class="stamp">설명용</span>, 실제 패널로 채울 자리는 <span class="stamp">실측 후 기입</span>으로 표시했습니다.</p><p>글 · 안상선 (<a href="https://www.ahnboat.xyz">www.ahnboat.xyz</a>) · (주)M-Robo 대표<br>캐릭터 이름·설정·그림의 저작권은 안상선에게 있습니다.</p></div></footer>
+<footer><div class="wrap"><div class="pager"><a class="next" href="index.html"><small>← 목차로</small>산업재해 패널 데이터를 활용한 머신러닝 모델</a></div><h3>출처</h3><div class="tw"><table class="tb"><tr><th>내용</th><th>출처</th></tr><tr><td>분석 절차 · 모델 설정</td><td>연도별 회귀 분석 원 코드(안상선, 2025-05-05)와 그 통합판(Comprehensive Panel Data Analysis Across Multiple Years · 패널 데이터 자동 분석 코드 Part 1·2 수정본) → code/03_regression_all_years.py로 옮김. 처리 규칙과 출력은 같고, 데이터를 파일에서 읽는 부분과 계수·전처리 기록 저장, 민감도 선택지를 더함</td></tr><tr><td>가상 데이터 표 · 그림 · 추정식</td><td>code/04_make_panel_demo.py로 만든 가상 패널을 03번 코드로 실행 (설명용)</td></tr><tr><td>원 자료</td><td>근로복지공단 산재보험패널조사 (pswci.or.kr)</td></tr></table></div><p>표시 원칙: 코드에 적힌 규칙은 <span class="stamp real">코드 기준</span>, 가상 자료로 만든 값은 <span class="stamp">설명용</span>, 실제 패널로 채울 자리는 <span class="stamp">실측 후 기입</span>으로 표시했습니다.</p><p>글 · 안상선 (<a href="https://www.ahnboat.xyz">www.ahnboat.xyz</a>) · (주)M-Robo 대표<br>캐릭터 이름·설정·그림의 저작권은 안상선에게 있습니다.</p></div></footer>
 </main>
 
 <script>

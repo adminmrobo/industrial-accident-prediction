@@ -31,7 +31,7 @@ python code/02_imbalance.py data/data_set_total_02.csv
 
 | 파일 | 하는 일 |
 | --- | --- |
-| `03_regression_all_years.py` | 산재보험패널 연도별 파일 `panel_term_{YY}_with_eco` (YY = 13·15·17·19·21·23)에서 타깃 hc001·hc002·he008을 회귀 모델 6개로 예측하고, 6개 연도를 입력 없이 한 번에 비교한다. 결과 CSV 6개와 그림 10장을 저장한다. |
+| `03_regression_all_years.py` | 산재보험패널 연도별 파일 `panel_term_{YY}_with_eco` (YY = 13·15·17·19·21·23)에서 타깃 hc001·hc002·he008을 회귀 모델 6개로 예측하고, 6개 연도를 입력 없이 한 번에 비교한다. 결과 CSV 7개와 그림 35장(원 코드와 같은 구성)을 저장하고 최종 권장사항을 출력한다. |
 | `04_make_panel_demo.py` | 같은 이름 규칙의 가상 패널 6개를 만든다 (동작 확인용, 설명용 값). |
 
 ```bash
