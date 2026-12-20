@@ -263,7 +263,7 @@ ol.refs li{margin:.35em 0}
 <style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script>
 </head><body>
 <div id="prog" aria-hidden="true"></div>
-<nav class="top" aria-label="이 페이지 목차"><a class="logo" href="index.html">재활 서비스 예측 연구실</a><a href="#m1">연구목적</a><a href="#m2">연구방법</a><a href="#m3">연구모델</a><a href="#m4">데이터</a><a href="#m5">전처리 방법</a><a href="#m6">전처리 결과</a><a href="#m7">모델 도출</a><a href="#m8">분석 결과</a><a href="#m9">결론</a><a href="#m10">한계점</a><a href="#m11">레퍼런스</a><a href="#m12">주석</a></nav>
+<nav class="top" aria-label="이 페이지 목차"><a class="logo" href="index.html">재활 서비스 예측 연구실</a><a href="#m1">연구목적</a><a href="#m2">연구방법</a><a href="#m3">연구모델</a><a href="#m4">데이터</a><a href="#m5">전처리 방법</a><a href="#m6">전처리 결과</a><a href="#m7">모델 도출</a><a href="#m8">분석 결과</a><a href="#m9">결론</a><a href="#m10">한계점</a><a href="#todo">추후 과제</a><a href="#m11">레퍼런스</a><a href="#m12">주석</a></nav>
 <main id="top"><div class="cover" role="img" aria-label="박사·하루·초파리·주판봇이 연도별 바인더 여섯 권이 같은 세 장치를 차례로 지나 막대 여섯 개가 되는 것을 지켜보는 낮의 연구실"><img class="cimg" src="img/cover_07.webp" alt="박사·하루·초파리·주판봇이 연도별 바인더 여섯 권이 같은 세 장치를 차례로 지나 막대 여섯 개가 되는 것을 지켜보는 낮의 연구실" width="1600" height="900" style="image-rendering:pixelated"></div>
 <header class="hero"><div class="wrap"><p class="kicker">분석 방법론 · 재활 서비스 예측 연구실</p><h1>분석 방법론 — 산재보험패널 연도별 회귀 모델 비교 (2013~2023)</h1><p class="q">핵심 질문: 같은 절차를 여섯 개 연도에 똑같이 적용하면, 어떤 모델이 어떤 타깃을 꾸준히 잘 맞힐까?</p><p class="lead">이 페이지는 연구 노트입니다. 산재보험패널 연도별 분석 파일(2013·2015·2017·2019·2021·2023)에 회귀 모델 여섯 개를 같은 규칙으로 돌린 분석 코드를, 다른 사람이 그대로 다시 돌려 같은 결과를 얻을 수 있도록 순서대로 적었습니다. 연구목적에서 주석까지 열두 항목입니다.</p><section class="kpis" aria-label="숫자 요약"><div class="kpi i"><b>6개 연도</b><span>2013 · 2015 · 2017 · 2019 · 2021 · 2023 (한 번 실행으로 모두)</span></div><div class="kpi g"><b>3 × 6 = 18</b><span>타깃 세 개 × 회귀 모델 여섯 개, 연도마다</span></div><div class="kpi a"><b>108개 성적표</b><span>6개 연도 × 18 조합 — 지표 네 개씩</span></div><div class="kpi m"><b>코드 1개</b><span>code/03_regression_all_years.py (입력 없이 끝까지 실행)</span></div></section><div class="chat"><div class="say" data-who="doc"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">박사</b><p>앞의 여섯 장은 "누가 서비스를 이용할까"를 맞히는 분류 모델이었어요. 이 페이지는 연도별 패널에서 숫자 값을 맞히는 회귀 모델의 방법론이에요. 같은 연구실의 다른 갈래로 보면 됩니다.</p></div></div><div class="say" data-who="fly"><img data-who="fly" data-mood="magnify" alt="" aria-hidden="true"><div><b class="name">초파리 연구원</b><p>방법론의 기준은 하나야. 남이 같은 파일로 돌렸을 때 같은 숫자가 나오느냐.</p></div></div></div><p class="small muted">표시 원칙: 코드에 적힌 규칙은 <span class="stamp real">코드 기준</span>, 가상 데이터로 돌려 본 값은 <span class="stamp">설명용</span>, 실제 패널로 돌린 뒤 채울 값은 <span class="stamp">실측 후 기입</span>으로 나눠 표시합니다. 이 페이지에 실제 패널의 결과 숫자는 아직 싣지 않았습니다.<sup><a href="#n1">주1</a></sup></p></div></header>
 
@@ -324,7 +324,7 @@ ol.refs li{margin:.35em 0}
 </div></section>
 
 <section class="level" id="m6"><div class="wrap"><h2>6. 데이터 전처리 결과</h2>
-<p>코드는 연도·타깃마다 전처리 단계의 개수를 <code>preprocessing_log.csv</code>에 남깁니다. 실제 패널로 돌린 뒤 아래 표를 그 파일 값으로 채우면 됩니다.</p>
+<p>(<a href="#todo">추후 과제</a> 1번) 코드는 연도·타깃마다 전처리 단계의 개수를 <code>preprocessing_log.csv</code>에 남깁니다. 실제 패널로 돌린 뒤 아래 표를 그 파일 값으로 채우면 됩니다.</p>
 <div class="tw"><table class="tb wide"><tr><th>연도</th><th>타깃</th><th class="n">원 행 수</th><th class="n">고른 변수</th><th class="n">결측 제거 후</th><th class="n">숫자형 변수</th><th class="n">학습 / 시험</th></tr>
 <tr><td>2013 ~ 2023</td><td>hc001 · hc002 · he008</td><td class="n" colspan="5">실측 후 기입 — <code>rows_raw · cols_selected · rows_after_dropna · features_numeric · n_train / n_test</code></td></tr></table></div>
 <h3>가상 데이터로 돌린 예 <span class="stamp">설명용</span></h3>
@@ -379,6 +379,7 @@ ol.refs li{margin:.35em 0}
 <tr><td>그림 35장</td><td><code>model_performance_{타깃}_{연도}</code> 18 · <code>combined_model_performance_{연도}</code> 6 · <code>trend_analysis_{타깃}</code> 3 · <code>trend_analysis_{모델}</code> 6 · <code>Year-Target_Best_Models</code> 1 · <code>comprehensive_analysis_summary</code> 1 (제목·축·범례는 영어)</td></tr>
 <tr><td>화면 출력</td><td>연도·타깃별 최고 모델 표와 최종 권장사항(타깃별 최근 연도 추천 모델 · 가장 일관된 모델)</td></tr></table></div>
 <figure class="scene" style="margin:18px 0"><img src="img/b_m8_scoreboard.webp" alt="단상 여섯 개 위의 자 네 개와 화분 두 개 뒤로 높이가 다른 빛 막대가 서 있고, 주판봇은 가장 높은 막대를 가리키며 신나 하고 초파리는 카드 여섯 장을 나란히 들고 비교하며 박사와 하루가 지켜보는 장면" width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--rule);background:#fff;image-rendering:pixelated"><figcaption class="small muted">자 넷은 선형 계열, 화분 둘은 나무 계열입니다. 주판봇은 가장 높은 막대를, 초파리는 여섯 해 동안 고른지를 봅니다.</figcaption></figure><h3>8-1 실측 결과 <span class="stamp">실측 후 기입</span></h3>
+<p class="small muted">실제 패널로 돌린 뒤 채웁니다 — <a href="#todo">추후 과제</a> 1·2번.</p>
 <div class="tw"><table class="tb"><tr><th>타깃</th><th>최근 연도 최고 모델 (Adj R²)</th><th>가장 일관된 모델 (평균 · CV)</th></tr>
 <tr><td>hc001</td><td>—</td><td>—</td></tr><tr><td>hc002</td><td>—</td><td>—</td></tr><tr><td>he008</td><td>—</td><td>—</td></tr></table></div>
 <h3>8-2 출력 모양 예 <span class="stamp">설명용</span></h3>
@@ -391,7 +392,7 @@ ol.refs li{margin:.35em 0}
 </div></section>
 
 <section class="level" id="m9"><div class="wrap"><h2>9. 주요 결론</h2>
-<div class="insight"><p class="g">방법 면: 여섯 개 연도를 사람 손 없이 같은 규칙으로 돌리고, 모든 중간 기록(전처리 개수 · 계수 · 중요도)을 남기는 재현 절차를 갖췄다.</p><p class="a">판단 기준: "최근 연도의 최고 모델"과 "여섯 해 동안 꾸준한 모델(CV &lt; 0.2)"을 나란히 본다. 둘이 다르면, 예측에 쓸 때는 꾸준한 쪽이 더 안전한 선택이 된다.</p><p class="m">가상 자료가 보여 준 점: 타깃이 직선 관계면 선형 계열이, 곱이나 곡선이 섞이면 나무 계열이 앞섰다. 실제 패널에서 어느 쪽인지는 8-1 표를 채운 뒤 판단한다. <span class="stamp">설명용</span></p><p class="r">실제 결과에 대한 결론(어느 타깃을 얼마나 맞히는가, 연도에 따라 예측력이 오르는가 내리는가)은 실측 후 이 자리에 적는다.</p></div>
+<div class="insight"><p class="g">방법 면: 여섯 개 연도를 사람 손 없이 같은 규칙으로 돌리고, 모든 중간 기록(전처리 개수 · 계수 · 중요도)을 남기는 재현 절차를 갖췄다.</p><p class="a">판단 기준: "최근 연도의 최고 모델"과 "여섯 해 동안 꾸준한 모델(CV &lt; 0.2)"을 나란히 본다. 둘이 다르면, 예측에 쓸 때는 꾸준한 쪽이 더 안전한 선택이 된다.</p><p class="m">가상 자료가 보여 준 점: 타깃이 직선 관계면 선형 계열이, 곱이나 곡선이 섞이면 나무 계열이 앞섰다. 실제 패널에서 어느 쪽인지는 8-1 표를 채운 뒤 판단한다. <span class="stamp">설명용</span></p><p class="r">실제 결과에 대한 결론(어느 타깃을 얼마나 맞히는가, 연도에 따라 예측력이 오르는가 내리는가)은 실측 후 이 자리에 적는다 (<a href="#todo">추후 과제</a> 2번).</p></div>
 </div></section>
 
 <section class="level" id="m10"><div class="wrap"><h2>10. 한계점</h2>
@@ -404,6 +405,20 @@ ol.refs li{margin:.35em 0}
 <tr><td>Adjusted R²</td><td>시험 표본(약 20%)과 전체 변수 수로 계산한다. 변수가 많고 시험 표본이 작으면 값이 불안정하고, m − p − 1 ≤ 0이면 계산할 수 없다.</td><td>R²와 RMSE를 함께 보고한다 (코드는 R²도 저장)</td></tr>
 <tr><td>패널 구조 미사용</td><td>연도별 횡단면을 따로 돌려, 같은 사람의 해마다 변화(개인 고정효과)는 쓰지 않는다.</td><td>hid로 연도를 이은 패널 모형(고정효과 · 확률효과)과 비교한다</td></tr>
 <tr><td>해석 범위</td><td>예측력 비교이지 인과 효과 추정이 아니다. 계수는 생산함수 탄력성이 아니다 (7-3).</td><td>로그 선형 모형 · 인과 설계는 별도 분석으로 한다</td></tr></table></div>
+</div></section>
+
+<section class="level" id="todo"><div class="wrap"><h2>추후 과제</h2>
+<p>이 페이지에서 아직 채우지 않은 항목과 다음 분석을 순서대로 적어 둡니다. 끝난 항목은 날짜와 함께 표시합니다.</p>
+<div class="tw"><table class="tb wide"><tr><th>순서</th><th>과제</th><th>채울 자리</th><th>상태</th></tr>
+<tr><td>1</td><td>실제 연도별 패널(panel_term_13~23_with_eco)로 03번 코드를 실행해 결과 기록</td><td>6장 전처리 결과 표 · 8-1 실측 결과 표</td><td>예정</td></tr>
+<tr><td>2</td><td>실측 결과로 주요 결론 쓰기 (타깃별 예측력, 연도에 따른 변화, 최고 모델과 일관된 모델)</td><td>9장 주요 결론</td><td>예정</td></tr>
+<tr><td>3</td><td>타깃 hc001 · hc002 · he008의 뜻 · 단위 · 응답 범위를 코드북으로 확인해 기재</td><td>1장 · 4장 표 · 주2</td><td>예정</td></tr>
+<tr><td>4</td><td>with_eco 경제 지표의 종류와 출처 기재</td><td>4장 표 · 주4</td><td>예정</td></tr>
+<tr><td>5</td><td>민감도 분석: <code>--strict-year</code> · <code>--exclude-other-targets</code>로 다시 돌려 기본 결과와 비교</td><td>8장 · 10장</td><td>예정</td></tr>
+<tr><td>6</td><td>로그 선형(생산함수) 분석: 양수 변수에 로그를 씌워 선형 회귀를 다시 돌리고 탄력성 해석</td><td>7-3</td><td>예정</td></tr>
+<tr><td>7</td><td>5겹 교차검증과 설정 조정(alpha · 나무 수)으로 모델 비교 다시 하기</td><td>8장 · 10장</td><td>예정</td></tr>
+<tr><td>8</td><td>hid로 연도를 이은 패널 모형(고정효과 · 확률효과)과 비교</td><td>10장</td><td>예정</td></tr>
+<tr><td>9</td><td>외국어판과 지식 색인(#kg) · 온톨로지 꾸러미 붙이기</td><td>페이지 전체</td><td>예정</td></tr></table></div>
 </div></section>
 
 <section class="level" id="m11"><div class="wrap"><h2>11. 레퍼런스</h2>
