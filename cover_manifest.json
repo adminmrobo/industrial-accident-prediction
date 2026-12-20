@@ -471,6 +471,26 @@
    "prompt_en": null,
    "source_of": "cover_06",
    "status": "ok"
+  },
+  {
+   "id": "cover_07",
+   "role": "cover",
+   "path": "img/cover_07.webp",
+   "size": [
+    1600,
+    900
+   ],
+   "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot"
+   ],
+   "robot": "jupanbot-v2",
+   "prompt_en": "see docs/GPT_JOBS_methodology.jsonl#cover_07",
+   "source_of": null,
+   "status": "ok",
+   "alt_ko": "박사·하루·초파리·주판봇이 연도별 바인더 여섯 권이 같은 세 장치를 차례로 지나 막대 여섯 개가 되는 것을 지켜보는 낮의 연구실"
   }
  ],
  "updated": "2026-11-21"

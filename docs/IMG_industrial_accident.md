@@ -25,11 +25,13 @@
 
 | 키 | 어디에 | 상태 |
 |---|---|---|
-| `cover_07` | methodology.html 표지 (+ thumb_07 · og_07) | 요청함 |
-| `b_m2_pipeline` | 2장 연구방법 | 요청함 |
-| `b_m5_dropna` | 5·6장 전처리 | 요청함 |
-| `b_m7_production` | 7장 모델 도출 | 요청함 |
-| `b_m8_scoreboard` | 8장 분석 결과 | 요청함 |
-| `b_m10_leak` | 10장 한계점 | 요청함 |
+| `cover_07` | methodology.html 표지 (+ thumb_07 · og_07) | 반영 완료 (2026-12-20, GPT · WebP) |
+| `b_m2_pipeline` | 2장 연구방법 | 반영 완료 (2026-12-20, GPT · WebP) |
+| `b_m5_dropna` | 5·6장 전처리 | 반영 완료 (2026-12-20, GPT · WebP) |
+| `b_m7_production` | 7장 모델 도출 | 반영 완료 (2026-12-20, GPT · WebP) |
+| `b_m8_scoreboard` | 8장 분석 결과 | 반영 완료 (2026-12-20, GPT · WebP) |
+| `b_m10_leak` | 10장 한계점 | 반영 완료 (2026-12-20, GPT · WebP) |
 
 요청문 원본: `docs/GPT_JOBS_methodology.jsonl` (참고 그림 cover_00 · cover_06, 16비트 RPG 픽셀아트).
+
+검수 메모 (2026-12-20): 6장 모두 그림 속 글자 없음, 네 식구 외형 일치, 성인 표현 유지. 요청과 달라진 점은 설명에 맞춤 — `b_m7_production`의 렌즈는 손잡이 달린 돋보기로, `b_m8_scoreboard`에는 요청하지 않은 박사·하루가 함께 나옴. `cover_07`에서 `thumb_07`(1200×800) · `og_07`(1200×630)을 잘라 냄.

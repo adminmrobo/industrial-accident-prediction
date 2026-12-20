@@ -4,7 +4,7 @@
 <meta name="description" content="산재보험패널 연도별(2013~2023) 회귀 모델 여섯 개 비교 분석의 연구목적·방법·모델·데이터·전처리·추정식·결과·한계·레퍼런스를 재현 가능하게 정리한 방법론 페이지.">
 <link rel="canonical" href="https://adminmrobo.github.io/industrial-accident-prediction/methodology.html">
 <meta name="citation_title" content="분석 방법론 — 산재보험패널 연도별 회귀 모델 비교 (2013~2023)"><meta name="citation_author" content="안상선"><meta name="dc.date" content="2026-12-20"><meta name="dc.language" content="ko">
-<meta property="og:title" content="분석 방법론 — 재활 서비스 예측 연구실"><meta property="og:image" content="https://adminmrobo.github.io/industrial-accident-prediction/img/og_00.webp"><meta property="og:url" content="https://adminmrobo.github.io/industrial-accident-prediction/methodology.html">
+<meta property="og:title" content="분석 방법론 — 재활 서비스 예측 연구실"><meta property="og:image" content="https://adminmrobo.github.io/industrial-accident-prediction/img/og_07.webp"><meta property="og:url" content="https://adminmrobo.github.io/industrial-accident-prediction/methodology.html">
 <style>
 
 :root{
@@ -264,7 +264,7 @@ ol.refs li{margin:.35em 0}
 </head><body>
 <div id="prog" aria-hidden="true"></div>
 <nav class="top" aria-label="이 페이지 목차"><a class="logo" href="index.html">재활 서비스 예측 연구실</a><a href="#m1">연구목적</a><a href="#m2">연구방법</a><a href="#m3">연구모델</a><a href="#m4">데이터</a><a href="#m5">전처리 방법</a><a href="#m6">전처리 결과</a><a href="#m7">모델 도출</a><a href="#m8">분석 결과</a><a href="#m9">결론</a><a href="#m10">한계점</a><a href="#m11">레퍼런스</a><a href="#m12">주석</a></nav>
-<main id="top">
+<main id="top"><div class="cover" role="img" aria-label="박사·하루·초파리·주판봇이 연도별 바인더 여섯 권이 같은 세 장치를 차례로 지나 막대 여섯 개가 되는 것을 지켜보는 낮의 연구실"><img class="cimg" src="img/cover_07.webp" alt="박사·하루·초파리·주판봇이 연도별 바인더 여섯 권이 같은 세 장치를 차례로 지나 막대 여섯 개가 되는 것을 지켜보는 낮의 연구실" width="1600" height="900" style="image-rendering:pixelated"></div>
 <header class="hero"><div class="wrap"><p class="kicker">분석 방법론 · 재활 서비스 예측 연구실</p><h1>분석 방법론 — 산재보험패널 연도별 회귀 모델 비교 (2013~2023)</h1><p class="q">핵심 질문: 같은 절차를 여섯 개 연도에 똑같이 적용하면, 어떤 모델이 어떤 타깃을 꾸준히 잘 맞힐까?</p><p class="lead">이 페이지는 연구 노트입니다. 산재보험패널 연도별 분석 파일(2013·2015·2017·2019·2021·2023)에 회귀 모델 여섯 개를 같은 규칙으로 돌린 분석 코드를, 다른 사람이 그대로 다시 돌려 같은 결과를 얻을 수 있도록 순서대로 적었습니다. 연구목적에서 주석까지 열두 항목입니다.</p><section class="kpis" aria-label="숫자 요약"><div class="kpi i"><b>6개 연도</b><span>2013 · 2015 · 2017 · 2019 · 2021 · 2023 (한 번 실행으로 모두)</span></div><div class="kpi g"><b>3 × 6 = 18</b><span>타깃 세 개 × 회귀 모델 여섯 개, 연도마다</span></div><div class="kpi a"><b>108개 성적표</b><span>6개 연도 × 18 조합 — 지표 네 개씩</span></div><div class="kpi m"><b>코드 1개</b><span>code/03_regression_all_years.py (입력 없이 끝까지 실행)</span></div></section><div class="chat"><div class="say" data-who="doc"><img data-who="doc" data-mood="board" alt="" aria-hidden="true"><div><b class="name">박사</b><p>앞의 여섯 장은 "누가 서비스를 이용할까"를 맞히는 분류 모델이었어요. 이 페이지는 연도별 패널에서 숫자 값을 맞히는 회귀 모델의 방법론이에요. 같은 연구실의 다른 갈래로 보면 됩니다.</p></div></div><div class="say" data-who="fly"><img data-who="fly" data-mood="magnify" alt="" aria-hidden="true"><div><b class="name">초파리 연구원</b><p>방법론의 기준은 하나야. 남이 같은 파일로 돌렸을 때 같은 숫자가 나오느냐.</p></div></div></div><p class="small muted">표시 원칙: 코드에 적힌 규칙은 <span class="stamp real">코드 기준</span>, 가상 데이터로 돌려 본 값은 <span class="stamp">설명용</span>, 실제 패널로 돌린 뒤 채울 값은 <span class="stamp">실측 후 기입</span>으로 나눠 표시합니다. 이 페이지에 실제 패널의 결과 숫자는 아직 싣지 않았습니다.<sup><a href="#n1">주1</a></sup></p></div></header>
 
 <section class="level" id="m1"><div class="wrap"><h2>1. 연구목적</h2>
@@ -273,7 +273,7 @@ ol.refs li{margin:.35em 0}
 </div></section>
 
 <section class="level" id="m2"><div class="wrap"><h2>2. 연구방법</h2>
-<p>연도마다 따로 자른 횡단면 자료에 같은 지도학습 회귀 절차를 되풀이하고, 그 결과를 모아 연도 간 추이를 봅니다. 연구 흐름은 여섯 단계입니다.</p>
+<p>연도마다 따로 자른 횡단면 자료에 같은 지도학습 회귀 절차를 되풀이하고, 그 결과를 모아 연도 간 추이를 봅니다. 연구 흐름은 여섯 단계입니다.</p><figure class="scene" style="margin:18px 0"><img src="img/b_m2_pipeline.webp" alt="연도 바인더 여섯 권이 펼치기·체·정리 톱니·4대1 나누기·저울의 다섯 장치를 같은 순서로 지나고, 하루가 클립보드로 단계마다 확인하며 주판봇이 결과를 바구니에 모으는 장면" width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--rule);background:#fff;image-rendering:pixelated"><figcaption class="small muted">여섯 해 모두 같은 장치를 같은 순서로 지납니다 — 불러오기 → 결측 거르기 → 숫자형 정리 → 8:2 나누기 → 평가.</figcaption></figure>
 <div class="tw"><table class="tb"><tr><th>단계</th><th>하는 일</th><th>코드 위치</th></tr>
 <tr><td>1 불러오기</td><td>panel_term_{YY}_with_eco 파일 여섯 개를 읽는다 (YY = 13 … 23)</td><td><code>load_frames</code></td></tr>
 <tr><td>2 변수 이름 맞추기</td><td>기본 이름 hc001에 연도를 끼워 h13c001처럼 그 해 이름을 만든다</td><td><code>year_name</code></td></tr>
@@ -316,7 +316,7 @@ ol.refs li{margin:.35em 0}
 <tr><td>5-4 형 변환</td><td>문자형 열은 숫자로 바꾸고, 바꿀 수 없는 값은 비운다. 그 뒤 float64 · int64 열만 남긴다.</td><td><code>pd.to_numeric(errors='coerce')</code></td></tr>
 <tr><td>5-5 나누기</td><td>학습 80% · 시험 20%, 씨앗 42</td><td><code>train_test_split(test_size=0.2, random_state=42)</code></td></tr>
 <tr><td>5-6 표준화</td><td>학습 자료의 평균·표준편차로 학습·시험 모두 변환 (선형 계열에만 사용)</td><td><code>StandardScaler().fit(X_train)</code></td></tr></table></div>
-<div class="mathbox"><h4>표준화를 숫자로</h4><p>어떤 변수의 학습 자료 평균이 50, 표준편차가 10이라면, 값 70은 (70 − 50) ÷ 10 = 2가 됩니다. 이렇게 바꾸면 단위가 원(₩)이든 일(日)이든 모두 "평균에서 표준편차 몇 개만큼 떨어졌나"로 같아져, 벌점을 주는 Ridge · Lasso가 변수를 공평하게 다룹니다.</p><div class="eqbig">z = (x − 학습 평균) ÷ 학습 표준편차</div><p class="small muted">시험 자료도 학습 자료의 평균·표준편차로 바꿉니다. 시험 자료의 정보를 미리 쓰지 않기 위해서입니다.</p></div>
+<figure class="scene" style="margin:18px 0"><img src="img/b_m5_dropna.webp" alt="색 네모가 한 줄씩 그려진 카드가 체를 지나며 회색(빈) 네모가 있는 카드는 아래 쟁반으로 떨어지고, 오른쪽에 처음보다 낮은 더미가 남는 것을 하루가 놀라 비교하고 초파리가 떨어진 카드를 돋보기로 보는 장면" width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--rule);background:#fff;image-rendering:pixelated"><figcaption class="small muted">한 군데만 비어도 그 사람의 카드가 통째로 빠집니다. 그래서 거른 뒤의 더미(오른쪽)가 처음(왼쪽)보다 낮습니다.</figcaption></figure><div class="mathbox"><h4>표준화를 숫자로</h4><p>어떤 변수의 학습 자료 평균이 50, 표준편차가 10이라면, 값 70은 (70 − 50) ÷ 10 = 2가 됩니다. 이렇게 바꾸면 단위가 원(₩)이든 일(日)이든 모두 "평균에서 표준편차 몇 개만큼 떨어졌나"로 같아져, 벌점을 주는 Ridge · Lasso가 변수를 공평하게 다룹니다.</p><div class="eqbig">z = (x − 학습 평균) ÷ 학습 표준편차</div><p class="small muted">시험 자료도 학습 자료의 평균·표준편차로 바꿉니다. 시험 자료의 정보를 미리 쓰지 않기 위해서입니다.</p></div>
 <h3>민감도 분석용 선택지 (기본은 꺼짐)</h3>
 <div class="tw"><table class="tb"><tr><th>선택지</th><th>바뀌는 것</th><th>왜</th></tr>
 <tr><td><code>--strict-year</code></td><td>"이름 안 어디든 13"이 아니라 "글자 바로 뒤에 13"인 열만 고른다</td><td>5-1 규칙은 h15c013처럼 다른 해 변수의 번호에 13이 들어가도 고른다 (10장)</td></tr>
@@ -352,7 +352,7 @@ ol.refs li{margin:.35em 0}
 <h3>7-2 나무 계열의 추정식</h3>
 <div class="eq">랜덤 포레스트: ŷ = (1/100) · Σₖ Tₖ(x) &nbsp;&nbsp;|&nbsp;&nbsp; 그래디언트 부스팅: ŷ = ȳ + η · Σₖ Tₖ(x) &nbsp;(η = 0.1, 기본값)</div>
 <p>Tₖ는 k번째 나무입니다. 하나의 식으로 적히지 않으므로, 변수마다 예측에 기여한 몫(중요도)을 <code>tree_importances.csv</code>로 남깁니다.</p>
-<h3>7-3 생산함수로 읽고 싶을 때 <span class="stamp">설명용 · 확장</span></h3>
+<figure class="scene" style="margin:18px 0"><img src="img/b_m7_production.webp" alt="재료 통 두 개가 작은 공장으로 들어가 점점 높아지는 결과 블록이 나오고, 박사가 큰 돋보기를 칠판에 대자 굽은 점선이 돋보기 안에서는 곧은 선으로 보이는 장면" width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--rule);background:#fff;image-rendering:pixelated"><figcaption class="small muted">재료(입력)가 늘면 결과도 늡니다. 로그라는 돋보기를 대면 굽은 관계가 곧은 선으로 보이고, 그때 기울기가 탄력성입니다 (7-3).</figcaption></figure><h3>7-3 생산함수로 읽고 싶을 때 <span class="stamp">설명용 · 확장</span></h3>
 <p>경제학의 콥-더글러스 생산함수는 곱셈 꼴입니다.</p>
 <div class="eq">y = A · x₁^<em>β₁</em> · x₂^<em>β₂</em> · … &nbsp;→&nbsp; 양변에 로그: &nbsp;ln y = ln A + <em>β₁</em>·ln x₁ + <em>β₂</em>·ln x₂ + …</div>
 <p>로그를 씌우면 7-1과 같은 선형 식이 되고, 이때 βⱼ는 "xⱼ가 1% 늘 때 y가 몇 % 바뀌나"(탄력성)로 읽힙니다. 숫자로: β₁ = 0.3이면 x₁이 10% 늘 때 y는 약 1.1^0.3 − 1 ≈ 2.9% 늡니다.</p>
@@ -378,7 +378,7 @@ ol.refs li{margin:.35em 0}
 <tr><td><code>preprocessing_log.csv</code></td><td>6장 표의 단계별 개수</td></tr>
 <tr><td>그림 35장</td><td><code>model_performance_{타깃}_{연도}</code> 18 · <code>combined_model_performance_{연도}</code> 6 · <code>trend_analysis_{타깃}</code> 3 · <code>trend_analysis_{모델}</code> 6 · <code>Year-Target_Best_Models</code> 1 · <code>comprehensive_analysis_summary</code> 1 (제목·축·범례는 영어)</td></tr>
 <tr><td>화면 출력</td><td>연도·타깃별 최고 모델 표와 최종 권장사항(타깃별 최근 연도 추천 모델 · 가장 일관된 모델)</td></tr></table></div>
-<h3>8-1 실측 결과 <span class="stamp">실측 후 기입</span></h3>
+<figure class="scene" style="margin:18px 0"><img src="img/b_m8_scoreboard.webp" alt="단상 여섯 개 위의 자 네 개와 화분 두 개 뒤로 높이가 다른 빛 막대가 서 있고, 주판봇은 가장 높은 막대를 가리키며 신나 하고 초파리는 카드 여섯 장을 나란히 들고 비교하며 박사와 하루가 지켜보는 장면" width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--rule);background:#fff;image-rendering:pixelated"><figcaption class="small muted">자 넷은 선형 계열, 화분 둘은 나무 계열입니다. 주판봇은 가장 높은 막대를, 초파리는 여섯 해 동안 고른지를 봅니다.</figcaption></figure><h3>8-1 실측 결과 <span class="stamp">실측 후 기입</span></h3>
 <div class="tw"><table class="tb"><tr><th>타깃</th><th>최근 연도 최고 모델 (Adj R²)</th><th>가장 일관된 모델 (평균 · CV)</th></tr>
 <tr><td>hc001</td><td>—</td><td>—</td></tr><tr><td>hc002</td><td>—</td><td>—</td></tr><tr><td>he008</td><td>—</td><td>—</td></tr></table></div>
 <h3>8-2 출력 모양 예 <span class="stamp">설명용</span></h3>
@@ -395,7 +395,7 @@ ol.refs li{margin:.35em 0}
 </div></section>
 
 <section class="level" id="m10"><div class="wrap"><h2>10. 한계점</h2>
-<div class="tw"><table class="tb wide"><tr><th>한계</th><th>내용</th><th>보완 방향</th></tr>
+<figure class="scene" style="margin:18px 0"><img src="img/b_m10_leak.webp" alt="파란 입력 카드 더미 속에 섞인 주황 카드 한 장을 초파리가 집게로 꺼내고, 옆의 빈 주황 상자와 같은 색임을 보여 주며 박사는 팔짱을 끼고 주판봇은 당황해 땀을 흘리는 장면" width="1200" height="675" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--rule);background:#fff;image-rendering:pixelated"><figcaption class="small muted">입력 더미에 정답과 같은 색 카드가 섞여 있으면 성적이 부풉니다. --exclude-other-targets로 한 번 더 돌려 보는 이유입니다.</figcaption></figure><div class="tw"><table class="tb wide"><tr><th>한계</th><th>내용</th><th>보완 방향</th></tr>
 <tr><td>변수 고르기</td><td>"이름 안에 연도 숫자"는 h15c013처럼 다른 해 변수의 번호에도 걸린다.</td><td><code>--strict-year</code>로 다시 돌려 결과가 바뀌는지 본다</td></tr>
 <tr><td>결과 변수 섞임</td><td>같은 해 다른 타깃이 입력에 들어가 예측력이 부풀 수 있다 (8-2).</td><td><code>--exclude-other-targets</code> 결과를 함께 보고한다</td></tr>
 <tr><td>목록별 삭제</td><td>한 변수만 비어도 그 사람이 빠져 표본이 크게 준다 (6장). 빠진 사람이 특정 집단이면 결과가 치우친다.</td><td>결측이 많은 변수를 먼저 빼거나 대체(평균 · 다중대체)를 비교한다</td></tr>
